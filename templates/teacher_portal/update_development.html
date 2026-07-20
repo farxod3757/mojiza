@@ -1,0 +1,18 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Rivojlanishni baholash{% endblock %}
+{% block page_title %}{{ child_obj.full_name }} — Rivojlanishni baholash{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:600px;">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-3"><label class="form-label small fw-semibold">Nutqi (0-100)</label>{{ form.speech }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Mantiqiy fikrlashi (0-100)</label>{{ form.logical_thinking }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Jismoniy faolligi (0-100)</label>{{ form.physical_activity }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Ijodkorligi (0-100)</label>{{ form.creativity }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Muloqoti (0-100)</label>{{ form.communication }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Qo'shimcha izoh</label>{{ form.note }}</div>
+    <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-check-circle me-1"></i> Saqlash</button>
+    <a href="{% url 'teacher_portal:child_detail' child_obj.pk %}" class="btn btn-outline-premium w-auto px-4">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

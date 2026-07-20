@@ -1,0 +1,59 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% load dict_extras %}
+{% block title %}Davomat{% endblock %}
+{% block page_title %}Davomat belgilash{% endblock %}
+{% block content %}
+
+{% if groups %}
+<form method="get" class="card-premium p-3 mb-4 d-flex flex-row gap-3 align-items-end flex-wrap">
+  <div>
+    <label class="form-label small fw-semibold mb-1">Guruh</label>
+    <select name="group" class="form-select form-control-premium" onchange="this.form.submit()">
+      {% for g in groups %}
+      <option value="{{ g.id }}" {% if selected_group.id == g.id %}selected{% endif %}>{{ g.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="form-label small fw-semibold mb-1">Sana</label>
+    <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}" class="form-control form-control-premium" onchange="this.form.submit()">
+  </div>
+</form>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="group" value="{{ selected_group.id }}">
+  <input type="hidden" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+  <div class="card-premium p-4">
+    <table class="table table-premium align-middle">
+      <thead><tr><th>Bola</th><th>Holati</th><th>Izoh</th></tr></thead>
+      <tbody>
+        {% for child in children %}
+        {% with rec=existing|dict_get:child.id %}
+        <tr>
+          <td>{{ child.full_name }}</td>
+          <td>
+            <div class="btn-group" role="group">
+              {% for value, label in status_choices %}
+              <input type="radio" class="btn-check" name="status_{{ child.id }}" id="st_{{ child.id }}_{{ value }}" value="{{ value }}" {% if rec.status == value or not rec and value == "present" %}checked{% endif %}>
+              <label class="btn btn-outline-premium btn-sm" for="st_{{ child.id }}_{{ value }}">{{ label }}</label>
+              {% endfor %}
+            </div>
+          </td>
+          <td><input type="text" name="note_{{ child.id }}" value="{{ rec.note|default:'' }}" class="form-control form-control-premium form-control-sm" placeholder="Izoh (ixtiyoriy)"></td>
+        </tr>
+        {% endwith %}
+        {% empty %}
+        <tr><td colspan="3" class="text-muted text-center">Bu guruhda bola yo'q.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-premium w-auto px-4 mt-2"><i class="bi bi-check-circle me-1"></i> Davomatni saqlash</button>
+  </div>
+</form>
+{% else %}
+<div class="card-premium p-5 text-center">
+  <p class="text-muted mb-0">Sizga hali guruh biriktirilmagan.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}To'lov hisobi{% endblock %}
+{% block page_title %}{{ invoice.child.full_name }} — {{ invoice.month }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">Hisob ma'lumotlari</h5>
+      <div class="detail-row"><div class="detail-label">Umumiy summa</div><div class="detail-value">{{ invoice.total_amount }} so'm</div></div>
+      <div class="detail-row"><div class="detail-label">To'langan</div><div class="detail-value">{{ invoice.paid_amount }} so'm</div></div>
+      <div class="detail-row"><div class="detail-label">Qolgan</div><div class="detail-value">{{ invoice.remaining_amount }} so'm</div></div>
+      <div class="detail-row"><div class="detail-label">Holati</div><div class="detail-value">{{ invoice.status_display }}</div></div>
+
+      <div class="progress-track mt-3"><div class="progress-fill" style="width: {{ invoice.paid_percent }}%;"></div></div>
+      <p class="text-muted small mt-1 mb-0">{{ invoice.paid_percent }}% to'langan</p>
+
+      <hr>
+      <h6 class="mb-3">Yangi to'lov qo'shish</h6>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">{{ form.amount }}</div>
+        <div class="mb-3">{{ form.note }}</div>
+        <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-cash me-1"></i> To'lovni qabul qilish</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">To'lovlar tarixi</h5>
+      <table class="table table-premium align-middle">
+        <thead><tr><th>Summa</th><th>Sana</th><th>Kim qabul qildi</th><th>Izoh</th></tr></thead>
+        <tbody>
+          {% for txn in invoice.transactions.all %}
+          <tr><td>{{ txn.amount }}</td><td>{{ txn.paid_at|date:"d.m.Y H:i" }}</td><td>{{ txn.received_by.get_full_name|default:"—" }}</td><td>{{ txn.note|default:"—" }}</td></tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-muted text-center">Hozircha to'lov qilinmagan.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

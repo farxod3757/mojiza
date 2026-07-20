@@ -1,0 +1,11 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Xush kelibsiz{% endblock %}
+{% block page_title %}Xush kelibsiz{% endblock %}
+{% block content %}
+<div class="card-premium p-5 text-center">
+  <div class="auth-logo mx-auto mb-3"><i class="bi bi-mortarboard"></i></div>
+  <h3>Xush kelibsiz, {{ request.user.first_name|default:request.user.username }}! 👋</h3>
+  <p class="text-muted">Siz Tarbiyachi sifatida tizimga muvaffaqiyatli kirdingiz.</p>
+  <p class="text-muted small">Keyingi bosqichlarda bu yerda guruhlaringiz, bolalar ro'yxati va boshqa imkoniyatlar paydo bo'ladi.</p>
+</div>
+{% endblock %}

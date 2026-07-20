@@ -1,0 +1,45 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Tizimga kirish{% endblock %}
+{% block content %}
+<div class="text-center mb-4">
+  <div class="auth-logo mx-auto"><i class="bi bi-flower1"></i></div>
+  <h3 class="mb-1">{{ SITE_NAME }}</h3>
+  <p class="text-muted small">{{ SITE_TAGLINE }} — shaxsiy kabinetingizga kiring</p>
+</div>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+  <div class="alert alert-danger rounded-4 small">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="mb-3 input-icon-group">
+    <label class="form-label small fw-semibold">Login</label>
+    <i class="bi bi-person field-icon"></i>
+    {{ form.username }}
+    {% for error in form.username.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="mb-2 input-icon-group">
+    <label class="form-label small fw-semibold">Parol</label>
+    <i class="bi bi-lock field-icon"></i>
+    {{ form.password }}
+    <button type="button" class="toggle-password" data-target="id_password"><i class="bi bi-eye"></i></button>
+    {% for error in form.password.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <div class="form-check">
+      {{ form.remember_me }}
+      <label class="form-check-label small" for="id_remember_me">Meni eslab qol</label>
+    </div>
+    <a href="{% url 'accounts:password_reset' %}" class="small">Parolni unutdingizmi?</a>
+  </div>
+
+  <button type="submit" class="btn btn-premium"><i class="bi bi-box-arrow-in-right me-1"></i> Kirish</button>
+</form>
+
+<p class="text-center text-muted small mt-4 mb-0">
+  Akkountingiz yo'qmi? Faqat administrator login yarata oladi.
+</p>
+{% endblock %}

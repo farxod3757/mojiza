@@ -1,0 +1,94 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="card-premium p-4 mb-4">
+  <h4 class="mb-1">Xush kelibsiz, {{ request.user.first_name|default:request.user.username }}! 👋</h4>
+  <p class="text-muted mb-0">Guruhingiz haqidagi so'nggi ma'lumotlar shu yerda jamlangan.</p>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--pine); color:var(--sand);"><i class="bi bi-emoji-smile"></i></div>
+      <div class="stat-value">{{ total_children }}</div>
+      <div class="stat-label">Guruhingizdagi bolalar</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--sky); color:var(--pine-dark);"><i class="bi bi-check2-circle"></i></div>
+      <div class="stat-value">{{ attendance_summary.present }}</div>
+      <div class="stat-label">Bugun kelganlar</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--apricot); color:var(--pine-dark);"><i class="bi bi-chat-dots"></i></div>
+      <div class="stat-value">{{ unread_chat_count }}</div>
+      <div class="stat-label">O'qilmagan xabarlar</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--sky); color:var(--pine-dark);"><i class="bi bi-bell"></i></div>
+      <div class="stat-value">{{ unread_notifications_count }}</div>
+      <div class="stat-label">O'qilmagan bildirishnomalar</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0"><i class="bi bi-clipboard2-check me-1"></i> Bugungi davomat</h5>
+        <a href="{% url 'teacher_portal:attendance_sheet' %}" class="small">Batafsil →</a>
+      </div>
+      <div class="d-flex justify-content-between text-center">
+        <div>
+          <div class="fs-4 fw-bold" style="color:var(--pine);">{{ attendance_summary.present }}</div>
+          <div class="text-muted small">Kelgan</div>
+        </div>
+        <div>
+          <div class="fs-4 fw-bold text-danger">{{ attendance_summary.absent }}</div>
+          <div class="text-muted small">Kelmagan</div>
+        </div>
+        <div>
+          <div class="fs-4 fw-bold" style="color:var(--apricot-dark);">{{ attendance_summary.late }}</div>
+          <div class="text-muted small">Kech qolgan</div>
+        </div>
+        <div>
+          <div class="fs-4 fw-bold text-muted">{{ attendance_summary.not_marked }}</div>
+          <div class="text-muted small">Belgilanmagan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0"><i class="bi bi-wallet2 me-1"></i> Oyligim ({{ current_month }})</h5>
+        <a href="{% url 'salary:teacher_my_salary' %}" class="small">Barcha tarix →</a>
+      </div>
+      {% if my_salary %}
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <p class="mb-1 small text-muted">Asosiy: {{ my_salary.base_amount }} &middot; Bonus: <span class="text-success">+{{ my_salary.bonus }}</span> &middot; Jarima: <span class="text-danger">-{{ my_salary.penalty }}</span></p>
+            <div class="fs-4 fw-bold" style="color:var(--pine);">{{ my_salary.total_amount }} so'm</div>
+          </div>
+          {% if my_salary.is_paid %}
+            <span class="badge-status active">To'langan</span>
+          {% else %}
+            <span class="badge-status inactive">To'lanmagan</span>
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">Bu oy uchun hali oylik belgilanmagan.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

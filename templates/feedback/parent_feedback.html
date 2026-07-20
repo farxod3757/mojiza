@@ -1,0 +1,42 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Fikr / Taklif / Murojaat{% endblock %}
+{% block page_title %}Fikr / Taklif / Murojaat{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">Yangi xabar yuborish</h5>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="mb-3"><label class="form-label small fw-semibold">Turi</label>{{ form.kind }}</div>
+        <div class="mb-3"><label class="form-label small fw-semibold">Mavzu</label>{{ form.subject }}</div>
+        <div class="mb-3"><label class="form-label small fw-semibold">Xabar</label>{{ form.message }}</div>
+        <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-send me-1"></i> Yuborish</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">Yuborilgan xabarlaringiz</h5>
+      {% for item in items %}
+      <div class="notification-item {% if not item.is_replied %}unread{% endif %} mb-3">
+        <span class="badge-role parent">{{ item.get_kind_display }}</span>
+        <h6 class="mt-2 mb-1">{{ item.subject }}</h6>
+        <p class="mb-1 text-muted small">{{ item.message }}</p>
+        <p class="text-muted small mb-0">{{ item.created_at|date:"d.m.Y H:i" }}</p>
+        {% if item.is_replied %}
+        <div class="note-item mt-2">
+          <strong class="small">Administrator javobi:</strong>
+          <p class="mb-0 small">{{ item.admin_reply }}</p>
+        </div>
+        {% else %}
+        <p class="small text-muted mt-2 mb-0"><i class="bi bi-hourglass-split"></i> Javob kutilmoqda...</p>
+        {% endif %}
+      </div>
+      {% empty %}
+      <p class="text-muted mb-0">Hozircha xabar yubormagansiz.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

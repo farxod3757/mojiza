@@ -1,0 +1,37 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}To'lovlar{% endblock %}
+{% block page_title %}To'lov hisoblari{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <p class="text-muted mb-0">Standart oylik to'lov: <strong>{{ settings_obj.default_monthly_amount }} so'm</strong></p>
+  <div>
+    <a href="{% url 'payments:admin_payment_settings' %}" class="btn btn-outline-premium btn-sm w-auto"><i class="bi bi-gear me-1"></i> Sozlamalar</a>
+    <a href="{% url 'payments:admin_invoice_create' %}" class="btn btn-premium btn-sm w-auto"><i class="bi bi-plus-circle me-1"></i> Yangi hisob</a>
+  </div>
+</div>
+
+<div class="card-premium p-4">
+  <table class="table table-premium align-middle">
+    <thead><tr><th>Bola</th><th>Oy</th><th>Jami</th><th>To'langan</th><th>Qolgan</th><th>Holati</th><th></th></tr></thead>
+    <tbody>
+      {% for inv in items %}
+      <tr>
+        <td>{{ inv.child.full_name }}</td>
+        <td>{{ inv.month }}</td>
+        <td>{{ inv.total_amount }}</td>
+        <td>{{ inv.paid_amount }}</td>
+        <td>{{ inv.remaining_amount }}</td>
+        <td>
+          {% if inv.status == "full" %}<span class="badge-status active">To'liq to'landi</span>
+          {% elif inv.status == "partial" %}<span class="badge bg-warning text-dark">Qisman to'landi</span>
+          {% else %}<span class="badge-status inactive">To'lanmagan</span>{% endif %}
+        </td>
+        <td><a href="{% url 'payments:admin_invoice_detail' inv.pk %}" class="action-icon-btn"><i class="bi bi-eye"></i></a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-muted text-center">Hozircha to'lov hisobi yo'q.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

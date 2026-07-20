@@ -1,0 +1,22 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}{{ child_obj.full_name }}{% endblock %}
+{% block page_title %}Bola ma'lumotlari{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:600px;">
+  <div class="d-flex align-items-center gap-3 mb-3">
+    {% if child_obj.photo %}<img src="{{ child_obj.photo.url }}" class="rounded-circle" style="width:64px;height:64px;object-fit:cover;">{% else %}<div class="avatar-circle" style="width:64px;height:64px;">{{ child_obj.first_name|slice:":1"|upper }}</div>{% endif %}
+    <h5 class="mb-0">{{ child_obj.full_name }}</h5>
+  </div>
+  <div class="detail-row"><div class="detail-label">Tug'ilgan sana</div><div class="detail-value">{{ child_obj.birth_date|date:"d.m.Y" }} ({{ child_obj.age }} yosh)</div></div>
+  <div class="detail-row"><div class="detail-label">Jinsi</div><div class="detail-value">{{ child_obj.get_gender_display }}</div></div>
+  <div class="detail-row"><div class="detail-label">Ota-onasi</div><div class="detail-value"><a href="{% url 'accounts:parent_detail' child_obj.parent.pk %}">{{ child_obj.parent.get_full_name_with_middle }}</a></div></div>
+  <div class="detail-row"><div class="detail-label">Guruhi</div><div class="detail-value">{% if child_obj.group %}<a href="{% url 'groups:group_detail' child_obj.group.pk %}">{{ child_obj.group.name }}</a>{% else %}—{% endif %}</div></div>
+  <div class="detail-row"><div class="detail-label">Tarbiyachisi</div><div class="detail-value">{{ child_obj.teacher.get_full_name_with_middle|default:"—" }}</div></div>
+  <div class="detail-row"><div class="detail-label">Qabul qilingan sana</div><div class="detail-value">{{ child_obj.enrollment_date|date:"d.m.Y" }}</div></div>
+  <div class="detail-row"><div class="detail-label">Holati</div><div class="detail-value">{% if child_obj.is_active %}<span class="badge-status active">Faol</span>{% else %}<span class="badge-status inactive">Nofaol</span>{% endif %}</div></div>
+  <div class="mt-4">
+    <a href="{% url 'children:child_update' child_obj.pk %}" class="btn btn-premium w-auto px-4"><i class="bi bi-pencil me-1"></i> Tahrirlash</a>
+    <a href="{% url 'children:child_list' %}" class="btn btn-outline-premium w-auto px-4">← Ro'yxatga qaytish</a>
+  </div>
+</div>
+{% endblock %}

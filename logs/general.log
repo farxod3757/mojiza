@@ -1,0 +1,260 @@
+[2026-07-18 14:07:58,250] INFO django.utils.autoreload — Watching for file changes with StatReloader
+[2026-07-18 14:08:02,519] INFO django.server — "GET / HTTP/1.1" 302 0
+[2026-07-18 14:08:02,584] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 14:08:02,729] INFO django.server — "GET /static/css/style.css?v=4 HTTP/1.1" 200 18718
+[2026-07-18 14:08:02,731] INFO django.server — "GET /static/js/main.js?v=4 HTTP/1.1" 200 3399
+[2026-07-18 14:08:24,232] INFO mojiza — Foydalanuvchi tizimga kirdi: farxod (rol: admin)
+[2026-07-18 14:08:24,236] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:08:24,243] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:08:24,318] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 14:09:03,362] WARNING django.server — "POST /accounts/login/ HTTP/1.1" 403 2518
+[2026-07-18 14:09:05,700] INFO django.server — "GET /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:09:47,180] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:09:47,210] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:09:47,218] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:09:47,236] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:09:47,245] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:09:47,265] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:09:59,333] INFO django.server — code 400, message Bad request version ('\x00\x02\x01\x00\x00#\x00\x00\x00\x17\x00\x00\x00')
+[2026-07-18 14:09:59,334] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:09:59,337] INFO django.server — code 400, message Bad request version ('d')
+[2026-07-18 14:09:59,338] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:18,787] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:18,798] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:20,901] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:20,916] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:20,921] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:20,932] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:45,149] INFO django.server — code 400, message Bad request version ('\x00\x02\x01\x00\x00-\x00\x02\x01\x01\x00')
+[2026-07-18 14:10:45,150] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:45,153] INFO django.server — code 400, message Bad request version ('\x1b)8')
+[2026-07-18 14:10:45,154] ERROR django.server — You're accessing the development server over HTTPS, but it only supports HTTP.
+[2026-07-18 14:10:58,905] INFO django.server — "GET / HTTP/1.1" 302 0
+[2026-07-18 14:10:58,943] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 14:10:59,185] WARNING django.request — Not Found: /favicon.ico
+[2026-07-18 14:10:59,185] WARNING django.server — "GET /favicon.ico HTTP/1.1" 404 4617
+[2026-07-18 14:11:11,381] INFO mojiza — Foydalanuvchi tizimga kirdi: farxod (rol: admin)
+[2026-07-18 14:11:11,387] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:11:11,396] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:11:11,427] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 14:11:15,338] INFO django.server — "GET /accounts/parents/ HTTP/1.1" 200 6879
+[2026-07-18 14:11:16,239] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7103
+[2026-07-18 14:11:16,252] WARNING django.request — Not Found: /media/avatars/tarbiyachi.jpg
+[2026-07-18 14:11:16,256] WARNING django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 404 4729
+[2026-07-18 14:11:16,972] INFO django.server — "GET /groups/ HTTP/1.1" 200 6766
+[2026-07-18 14:11:17,804] INFO django.server — "GET /children/ HTTP/1.1" 200 7491
+[2026-07-18 14:11:17,818] WARNING django.request — Not Found: /media/children_photos/bola2.webp
+[2026-07-18 14:11:17,818] WARNING django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 404 4745
+[2026-07-18 14:11:18,521] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4600
+[2026-07-18 14:12:30,867] INFO django.server — "GET / HTTP/1.1" 302 0
+[2026-07-18 14:12:30,867] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:12:30,916] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 14:14:41,688] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7103
+[2026-07-18 14:14:41,701] WARNING django.request — Not Found: /media/avatars/tarbiyachi.jpg
+[2026-07-18 14:14:41,703] WARNING django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 404 4729
+[2026-07-18 14:14:42,500] INFO django.server — "GET /groups/ HTTP/1.1" 200 6766
+[2026-07-18 14:14:43,266] INFO django.server — "GET /children/ HTTP/1.1" 200 7491
+[2026-07-18 14:14:43,269] WARNING django.request — Not Found: /media/children_photos/bola2.webp
+[2026-07-18 14:14:43,269] WARNING django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 404 4745
+[2026-07-18 14:14:49,429] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4600
+[2026-07-18 14:14:50,529] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5874
+[2026-07-18 14:14:51,727] INFO django.server — "GET /feedback/admin/ HTTP/1.1" 200 4587
+[2026-07-18 14:14:53,871] INFO django.server — "GET /chat/ HTTP/1.1" 200 4156
+[2026-07-18 14:14:54,982] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5874
+[2026-07-18 14:14:55,707] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4600
+[2026-07-18 14:14:56,439] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4600
+[2026-07-18 14:14:57,188] INFO django.server — "GET /children/ HTTP/1.1" 200 7491
+[2026-07-18 14:14:57,207] WARNING django.request — Not Found: /media/children_photos/bola2.webp
+[2026-07-18 14:14:57,208] WARNING django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 404 4745
+[2026-07-18 14:14:57,921] INFO django.server — "GET /groups/ HTTP/1.1" 200 6766
+[2026-07-18 14:14:58,671] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7103
+[2026-07-18 14:14:58,683] WARNING django.request — Not Found: /media/avatars/tarbiyachi.jpg
+[2026-07-18 14:14:58,685] WARNING django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 404 4729
+[2026-07-18 14:14:59,420] INFO django.server — "GET /accounts/parents/ HTTP/1.1" 200 6879
+[2026-07-18 14:15:00,985] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 14:15:21,880] INFO django.server — "GET /accounts/parents/ HTTP/1.1" 200 6879
+[2026-07-18 14:15:22,774] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7103
+[2026-07-18 14:15:22,796] WARNING django.request — Not Found: /media/avatars/tarbiyachi.jpg
+[2026-07-18 14:15:22,796] WARNING django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 404 4729
+[2026-07-18 14:15:23,565] INFO django.server — "GET /groups/ HTTP/1.1" 200 6766
+[2026-07-18 14:15:24,305] INFO django.server — "GET /children/ HTTP/1.1" 200 7491
+[2026-07-18 14:15:24,322] WARNING django.request — Not Found: /media/children_photos/bola2.webp
+[2026-07-18 14:15:24,324] WARNING django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 404 4745
+[2026-07-18 14:15:28,130] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 14:15:37,977] INFO django.server — "GET /children/2/ HTTP/1.1" 200 5035
+[2026-07-18 14:15:37,997] WARNING django.request — Not Found: /media/children_photos/bola2.webp
+[2026-07-18 14:15:37,999] WARNING django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 404 4745
+[2026-07-18 14:15:39,725] INFO django.server — "GET /children/2/edit/ HTTP/1.1" 200 7611
+[2026-07-18 14:16:07,353] INFO django.server — "POST /children/2/edit/ HTTP/1.1" 200 7740
+[2026-07-18 14:16:20,627] INFO mojiza — Bola ma'lumotlari tahrirlandi: Asadov Muhammad — administrator: farxod
+[2026-07-18 14:16:20,627] INFO django.server — "POST /children/2/edit/ HTTP/1.1" 302 0
+[2026-07-18 14:16:20,644] INFO django.server — "GET /children/ HTTP/1.1" 200 7625
+[2026-07-18 14:16:20,662] WARNING django.request — Not Found: /media/children_photos/bola2.webp
+[2026-07-18 14:16:20,667] WARNING django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 404 4745
+[2026-07-18 14:16:35,104] INFO django.server — "GET /children/2/edit/ HTTP/1.1" 200 7611
+[2026-07-18 14:17:27,526] INFO mojiza — Bola ma'lumotlari tahrirlandi: Asadov Muhammad — administrator: farxod
+[2026-07-18 14:17:27,526] INFO django.server — "POST /children/2/edit/ HTTP/1.1" 302 0
+[2026-07-18 14:17:27,556] INFO django.server — "GET /children/ HTTP/1.1" 200 7591
+[2026-07-18 14:17:36,586] INFO django.server — "GET /children/2/edit/ HTTP/1.1" 200 7400
+[2026-07-18 14:18:13,258] INFO mojiza — Bola ma'lumotlari tahrirlandi: Asadov Muhammad — administrator: farxod
+[2026-07-18 14:18:13,258] INFO django.server — "POST /children/2/edit/ HTTP/1.1" 302 0
+[2026-07-18 14:18:13,277] INFO django.server — "GET /children/ HTTP/1.1" 200 7625
+[2026-07-18 14:18:13,315] INFO django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 200 7224
+[2026-07-18 14:18:17,141] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4600
+[2026-07-18 14:18:19,257] INFO django.server — "GET /groups/ HTTP/1.1" 200 6766
+[2026-07-18 14:18:20,521] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7103
+[2026-07-18 14:18:20,540] WARNING django.request — Not Found: /media/avatars/tarbiyachi.jpg
+[2026-07-18 14:18:20,542] WARNING django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 404 4729
+[2026-07-18 14:18:21,768] INFO django.server — "GET /accounts/parents/ HTTP/1.1" 200 6879
+[2026-07-18 14:18:24,666] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7103
+[2026-07-18 14:18:24,686] WARNING django.request — Not Found: /media/avatars/tarbiyachi.jpg
+[2026-07-18 14:18:24,686] WARNING django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 404 4729
+[2026-07-18 14:18:28,230] INFO django.server — "GET /accounts/teachers/8/edit/ HTTP/1.1" 200 7399
+[2026-07-18 14:18:50,729] INFO mojiza — Tarbiyachi tahrirlandi: nargiza — administrator: farxod
+[2026-07-18 14:18:50,729] INFO django.server — "POST /accounts/teachers/8/edit/ HTTP/1.1" 302 0
+[2026-07-18 14:18:50,750] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7237
+[2026-07-18 14:18:50,774] INFO django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 200 98744
+[2026-07-18 14:18:54,391] INFO django.server — "GET /children/ HTTP/1.1" 200 7491
+[2026-07-18 14:18:54,400] INFO django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 304 0
+[2026-07-18 14:18:55,547] INFO django.server — "GET /groups/ HTTP/1.1" 200 6766
+[2026-07-18 14:18:56,876] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4600
+[2026-07-18 14:18:57,775] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5874
+[2026-07-18 14:18:59,254] INFO django.server — "GET /feedback/admin/ HTTP/1.1" 200 4587
+[2026-07-18 14:19:00,008] INFO django.server — "GET /chat/ HTTP/1.1" 200 4156
+[2026-07-18 14:19:02,871] INFO django.server — "GET /ratings/admin/ HTTP/1.1" 200 4711
+[2026-07-18 14:19:10,617] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 14:19:10,623] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 14:19:18,991] INFO mojiza — Foydalanuvchi tizimga kirdi: nargiza (rol: teacher)
+[2026-07-18 14:19:18,991] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:19:18,991] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:19:19,011] INFO django.server — "GET /dashboard/teacher/welcome/ HTTP/1.1" 200 3903
+[2026-07-18 14:19:21,647] INFO django.server — "GET /dashboard/teacher/dashboard/ HTTP/1.1" 200 6769
+[2026-07-18 14:19:22,897] INFO django.server — "GET /teacher/ HTTP/1.1" 200 4290
+[2026-07-18 14:19:22,908] INFO django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 304 0
+[2026-07-18 14:19:24,289] INFO django.server — "GET /teacher/attendance/ HTTP/1.1" 200 5693
+[2026-07-18 14:19:26,204] INFO django.server — "GET /teacher/gallery/ HTTP/1.1" 200 5526
+[2026-07-18 14:19:26,230] WARNING django.request — Not Found: /media/gallery/photos/tarbiyachi.jpg
+[2026-07-18 14:19:26,230] WARNING django.server — "GET /media/gallery/photos/tarbiyachi.jpg HTTP/1.1" 404 4757
+[2026-07-18 14:20:18,254] INFO mojiza — Galereya fayli yuklandi: nargiza -> quyosh (GR-1) (photo)
+[2026-07-18 14:20:18,264] INFO django.server — "POST /teacher/gallery/ HTTP/1.1" 302 0
+[2026-07-18 14:20:18,281] INFO django.server — "GET /teacher/gallery/?group=2&type=photo HTTP/1.1" 200 5729
+[2026-07-18 14:20:18,317] INFO django.server — "GET /media/gallery/photos/tarbiyachi.jpg HTTP/1.1" 200 98744
+[2026-07-18 14:20:25,240] INFO django.server — "GET /teacher/attendance/ HTTP/1.1" 200 5693
+[2026-07-18 14:20:27,424] INFO django.server — "GET /teacher/gallery/ HTTP/1.1" 200 5609
+[2026-07-18 14:20:27,449] INFO django.server — "GET /media/gallery/photos/tarbiyachi.jpg HTTP/1.1" 304 0
+[2026-07-18 14:20:30,239] INFO django.server — "GET /teacher/activities/ HTTP/1.1" 200 5470
+[2026-07-18 14:20:42,003] INFO django.server — "GET /salary/my/ HTTP/1.1" 200 4173
+[2026-07-18 14:20:47,915] INFO django.server — "GET /chat/ HTTP/1.1" 200 4394
+[2026-07-18 14:20:49,608] INFO django.server — "GET /notifications/ HTTP/1.1" 200 3644
+[2026-07-18 14:20:51,953] INFO django.server — "GET /news/ HTTP/1.1" 200 3680
+[2026-07-18 14:20:55,472] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 14:20:55,472] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 14:21:06,535] INFO mojiza — Foydalanuvchi tizimga kirdi: farxod (rol: admin)
+[2026-07-18 14:21:06,538] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:21:06,545] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:21:06,563] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 14:21:36,023] INFO django.server — "GET /accounts/teachers/ HTTP/1.1" 200 7103
+[2026-07-18 14:21:36,023] INFO django.server — "GET /media/avatars/tarbiyachi.jpg HTTP/1.1" 304 0
+[2026-07-18 14:21:44,057] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5874
+[2026-07-18 14:21:47,065] INFO django.server — "GET /salary/admin/8/2026-07/ HTTP/1.1" 200 5087
+[2026-07-18 14:21:54,758] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5874
+[2026-07-18 14:21:55,682] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4600
+[2026-07-18 14:22:16,373] INFO django.server — "GET /payments/admin/2/ HTTP/1.1" 200 5500
+[2026-07-18 14:23:39,213] INFO mojiza — To'lov qabul qilindi: farxod -> Asadov Muhammad (250000)
+[2026-07-18 14:23:39,229] INFO django.server — "POST /payments/admin/2/ HTTP/1.1" 302 0
+[2026-07-18 14:23:39,247] INFO django.server — "GET /payments/admin/2/ HTTP/1.1" 200 5670
+[2026-07-18 14:24:05,861] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5874
+[2026-07-18 14:24:08,367] INFO django.server — "GET /salary/admin/report/?month=2026-07 HTTP/1.1" 200 5712
+[2026-07-18 14:24:18,983] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 14:24:18,988] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 14:25:11,040] INFO mojiza — Foydalanuvchi tizimga kirdi: farxod (rol: admin)
+[2026-07-18 14:25:11,042] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:25:11,048] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:25:11,074] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 14:25:16,321] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5874
+[2026-07-18 14:25:23,866] INFO mojiza — Oylik to'lov holati o'zgartirildi: farxod -> nargiza (2026-07) = True
+[2026-07-18 14:25:23,868] INFO django.server — "POST /salary/admin/record/3/toggle-paid/ HTTP/1.1" 302 0
+[2026-07-18 14:25:23,882] INFO django.server — "GET /salary/admin/?month=2026-07 HTTP/1.1" 200 6013
+[2026-07-18 14:25:31,126] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 14:25:31,132] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 14:25:50,399] INFO mojiza — Foydalanuvchi tizimga kirdi: nargiza (rol: teacher)
+[2026-07-18 14:25:50,399] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:25:50,399] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:25:50,421] INFO django.server — "GET /dashboard/teacher/welcome/ HTTP/1.1" 200 3903
+[2026-07-18 14:25:53,401] INFO django.server — "GET /salary/my/ HTTP/1.1" 200 4193
+[2026-07-18 14:26:05,784] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 14:26:05,789] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 14:26:15,350] INFO mojiza — Foydalanuvchi tizimga kirdi: Shirin (rol: parent)
+[2026-07-18 14:26:15,358] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 14:26:15,364] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 14:26:15,383] INFO django.server — "GET /dashboard/parent/welcome/ HTTP/1.1" 200 3687
+[2026-07-18 14:26:19,730] INFO django.server — "GET /dashboard/parent/dashboard/ HTTP/1.1" 200 6145
+[2026-07-18 14:26:19,740] INFO django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 304 0
+[2026-07-18 14:26:21,416] INFO django.server — "GET /children/mine/ HTTP/1.1" 302 0
+[2026-07-18 14:26:21,470] INFO django.server — "GET /children/mine/2/ HTTP/1.1" 200 17029
+[2026-07-18 14:26:21,483] INFO django.server — "GET /media/gallery/photos/tarbiyachi.jpg HTTP/1.1" 304 0
+[2026-07-18 14:26:41,321] INFO django.server — "GET /chat/ HTTP/1.1" 200 3895
+[2026-07-18 14:26:42,996] INFO django.server — "GET /payments/ HTTP/1.1" 200 3829
+[2026-07-18 14:26:44,255] INFO django.server — "GET /feedback/ HTTP/1.1" 200 4789
+[2026-07-18 14:26:54,473] INFO django.server — "GET /news/ HTTP/1.1" 200 3468
+[2026-07-18 14:26:55,428] INFO django.server — "GET /notifications/ HTTP/1.1" 200 3432
+[2026-07-18 14:26:56,196] INFO django.server — "GET /dashboard/parent/profile/ HTTP/1.1" 200 6554
+[2026-07-18 15:52:38,600] INFO django.utils.autoreload — Watching for file changes with StatReloader
+[2026-07-18 15:53:35,509] INFO django.utils.autoreload — Watching for file changes with StatReloader
+[2026-07-18 15:54:12,038] INFO django.server — "GET / HTTP/1.1" 302 0
+[2026-07-18 15:54:12,258] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 15:54:12,371] INFO django.server — "GET /static/css/style.css?v=4 HTTP/1.1" 304 0
+[2026-07-18 15:54:12,373] INFO django.server — "GET /static/js/main.js?v=4 HTTP/1.1" 304 0
+[2026-07-18 15:54:12,586] WARNING django.request — Not Found: /favicon.ico
+[2026-07-18 15:54:12,586] WARNING django.server — "GET /favicon.ico HTTP/1.1" 404 4617
+[2026-07-18 15:54:26,433] INFO mojiza — Foydalanuvchi tizimga kirdi: farxod (rol: admin)
+[2026-07-18 15:54:26,446] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 15:54:26,475] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 15:54:26,612] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 15:54:43,851] INFO django.server — "GET /payments/admin/ HTTP/1.1" 200 4628
+[2026-07-18 15:54:47,182] INFO django.server — "GET /children/ HTTP/1.1" 200 7491
+[2026-07-18 15:54:47,223] INFO django.server — "GET /media/children_photos/bola2.webp HTTP/1.1" 304 0
+[2026-07-18 15:54:52,612] INFO django.server — "GET /salary/admin/ HTTP/1.1" 200 5892
+[2026-07-18 15:54:54,805] INFO django.server — "GET /feedback/admin/ HTTP/1.1" 200 4587
+[2026-07-18 15:54:56,720] INFO django.server — "GET /chat/ HTTP/1.1" 200 4156
+[2026-07-18 15:54:58,942] INFO django.server — "GET /news/admin/ HTTP/1.1" 200 4068
+[2026-07-18 15:55:01,690] INFO django.server — "GET /groups/ HTTP/1.1" 200 6766
+[2026-07-18 15:55:05,159] INFO django.server — "GET /notifications/admin/send/ HTTP/1.1" 200 5489
+[2026-07-18 15:55:09,515] INFO django.server — "GET /ratings/admin/ HTTP/1.1" 200 4711
+[2026-07-18 15:55:15,404] INFO django.server — "GET /accounts/parents/ HTTP/1.1" 200 6879
+[2026-07-18 15:55:18,658] INFO django.server — "GET /accounts/parents/9/ HTTP/1.1" 200 5190
+[2026-07-18 15:55:22,859] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 15:56:02,657] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 15:56:02,666] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 15:56:26,441] INFO mojiza — Foydalanuvchi tizimga kirdi: nargiza (rol: teacher)
+[2026-07-18 15:56:26,443] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 15:56:26,458] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 15:56:26,507] INFO django.server — "GET /dashboard/teacher/welcome/ HTTP/1.1" 200 3903
+[2026-07-18 15:56:31,604] INFO django.server — "GET /dashboard/teacher/dashboard/ HTTP/1.1" 200 6765
+[2026-07-18 15:56:52,272] INFO django.server — "GET /teacher/attendance/ HTTP/1.1" 200 5693
+[2026-07-18 15:57:11,526] INFO mojiza — Davomat belgilandi: nargiza -> guruh quyosh (GR-1), sana 2026-07-18
+[2026-07-18 15:57:11,526] INFO django.server — "POST /teacher/attendance/ HTTP/1.1" 302 0
+[2026-07-18 15:57:11,575] INFO django.server — "GET /teacher/attendance/?group=2&date=2026-07-18 HTTP/1.1" 200 5825
+[2026-07-18 15:57:20,053] INFO mojiza — Davomat belgilandi: nargiza -> guruh quyosh (GR-1), sana 2026-07-18
+[2026-07-18 15:57:20,058] INFO django.server — "POST /teacher/attendance/?group=2&date=2026-07-18 HTTP/1.1" 302 0
+[2026-07-18 15:57:20,086] INFO django.server — "GET /teacher/attendance/?group=2&date=2026-07-18 HTTP/1.1" 200 5825
+[2026-07-18 15:57:22,985] INFO django.server — "GET /news/ HTTP/1.1" 200 3680
+[2026-07-18 15:57:25,114] INFO django.server — "GET /notifications/ HTTP/1.1" 200 3644
+[2026-07-18 15:57:50,295] INFO django.server — "GET / HTTP/1.1" 302 0
+[2026-07-18 15:57:50,295] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 15:57:50,333] INFO django.server — "GET /dashboard/teacher/welcome/ HTTP/1.1" 200 3903
+[2026-07-18 15:57:57,001] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 15:57:57,008] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 15:58:13,567] INFO mojiza — Foydalanuvchi tizimga kirdi: farxod (rol: admin)
+[2026-07-18 15:58:13,572] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 15:58:13,584] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 15:58:13,650] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 15:58:17,840] INFO django.server — "GET /notifications/admin/send/ HTTP/1.1" 200 5489
+[2026-07-18 16:11:28,874] INFO django.server — "GET /dashboard/admin/ HTTP/1.1" 200 6638
+[2026-07-18 16:15:55,584] INFO django.server — "POST /accounts/logout/ HTTP/1.1" 302 0
+[2026-07-18 16:15:55,593] INFO django.server — "GET /accounts/login/ HTTP/1.1" 200 2863
+[2026-07-18 16:16:12,246] INFO django.server — "POST /accounts/login/ HTTP/1.1" 200 3030
+[2026-07-18 16:16:22,505] INFO mojiza — Foydalanuvchi tizimga kirdi: nargiza (rol: teacher)
+[2026-07-18 16:16:22,509] INFO django.server — "POST /accounts/login/ HTTP/1.1" 302 0
+[2026-07-18 16:16:22,520] INFO django.server — "GET /dashboard/ HTTP/1.1" 302 0
+[2026-07-18 16:16:22,554] INFO django.server — "GET /dashboard/teacher/welcome/ HTTP/1.1" 200 3903

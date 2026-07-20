@@ -1,0 +1,23 @@
+{% for msg in messages_list %}
+<div class="chat-bubble-row {% if msg.sender == request.user %}mine{% else %}theirs{% endif %}" data-id="{{ msg.id }}">
+  <div class="chat-bubble">
+    {% if not msg.sender == request.user %}
+    <div class="chat-bubble-sender">{{ msg.sender.get_full_name_with_middle }}</div>
+    {% endif %}
+    {% if msg.text %}<div class="chat-bubble-text">{{ msg.text|linebreaksbr }}</div>{% endif %}
+    {% if msg.attachment %}
+      {% if msg.is_image %}
+        <a href="{{ msg.attachment.url }}" target="_blank"><img src="{{ msg.attachment.url }}" class="chat-bubble-img" alt="rasm"></a>
+      {% else %}
+        <a href="{{ msg.attachment.url }}" target="_blank" class="chat-bubble-file"><i class="bi bi-paperclip"></i> {{ msg.filename }}</a>
+      {% endif %}
+    {% endif %}
+    <div class="chat-bubble-meta">
+      {{ msg.created_at|date:"d.m.Y H:i" }}
+      {% if msg.sender == request.user %}
+        {% if msg.is_read %}<i class="bi bi-check2-all text-primary" title="O'qildi"></i>{% else %}<i class="bi bi-check2" title="Yuborildi"></i>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endfor %}

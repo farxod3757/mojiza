@@ -1,0 +1,58 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Galereya{% endblock %}
+{% block page_title %}Rasm / Video yuklash{% endblock %}
+{% block content %}
+
+<form method="get" class="card-premium p-3 mb-4 d-flex flex-row gap-3 align-items-end flex-wrap">
+  <div>
+    <label class="form-label small fw-semibold mb-1">Guruh</label>
+    <select name="group" class="form-select form-control-premium" onchange="this.form.submit()">
+      {% for g in groups %}
+      <option value="{{ g.id }}" {% if selected_group.id == g.id %}selected{% endif %}>{{ g.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="form-label small fw-semibold mb-1">Turi</label>
+    <select name="type" class="form-select form-control-premium" onchange="this.form.submit()">
+      <option value="photo" {% if upload_type == "photo" %}selected{% endif %}>Rasm</option>
+      <option value="video" {% if upload_type == "video" %}selected{% endif %}>Video</option>
+    </select>
+  </div>
+</form>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">{% if upload_type == "photo" %}Yangi rasm yuklash{% else %}Yangi video yuklash{% endif %}</h5>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="group" value="{{ selected_group.id }}">
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">{{ field.label }}</label>
+          {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-cloud-upload me-1"></i> Yuklash</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">So'nggi yuklanganlar</h5>
+      {% if upload_type == "photo" %}
+        <div class="gallery-grid">
+          {% for p in recent_photos %}<img src="{{ p.image.url }}" title="{{ p.caption }}">{% empty %}<p class="text-muted">Hozircha rasm yo'q.</p>{% endfor %}
+        </div>
+      {% else %}
+        <div class="gallery-grid">
+          {% for v in recent_videos %}
+            {% if v.video_file %}<video controls src="{{ v.video_file.url }}"></video>{% endif %}
+          {% empty %}<p class="text-muted">Hozircha video yo'q.</p>{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}{{ child_obj.full_name }}{% endblock %}
+{% block page_title %}{{ child_obj.full_name }}{% endblock %}
+{% block content %}
+<a href="{% url 'teacher_portal:my_group' %}" class="small d-inline-block mb-3"><i class="bi bi-arrow-left"></i> Guruhga qaytish</a>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card-premium p-4">
+      <div class="text-center mb-3">
+        {% if child_obj.photo %}
+          <img src="{{ child_obj.photo.url }}" class="rounded-circle mb-2" style="width:96px;height:96px;object-fit:cover;">
+        {% else %}
+          <div class="avatar-circle mx-auto mb-2" style="width:96px;height:96px;font-size:2rem;">{{ child_obj.first_name|slice:":1"|upper }}</div>
+        {% endif %}
+        <h5 class="mb-0">{{ child_obj.full_name }}</h5>
+      </div>
+      <div class="detail-row"><div class="detail-label">Tug'ilgan sana</div><div class="detail-value">{{ child_obj.birth_date|date:"d.m.Y" }} ({{ child_obj.age }} yosh)</div></div>
+      <div class="detail-row"><div class="detail-label">Jinsi</div><div class="detail-value">{{ child_obj.get_gender_display }}</div></div>
+      <div class="detail-row"><div class="detail-label">Ota-onasi</div><div class="detail-value">{{ child_obj.parent.get_full_name|default:child_obj.parent.username }}</div></div>
+      <div class="detail-row"><div class="detail-label">Guruhi</div><div class="detail-value">{{ child_obj.group.name|default:"—" }}</div></div>
+
+      <div class="d-grid gap-2 mt-3">
+        <a href="{% url 'teacher_portal:add_note' child_obj.pk %}" class="btn btn-premium btn-sm"><i class="bi bi-pencil-square me-1"></i> Izoh yozish</a>
+        <a href="{% url 'teacher_portal:update_development' child_obj.pk %}" class="btn btn-outline-premium btn-sm"><i class="bi bi-graph-up-arrow me-1"></i> Rivojlanishni baholash</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card-premium p-4 mb-4">
+      <h5 class="mb-3"><i class="bi bi-graph-up-arrow me-1"></i> Rivojlanish ko'rsatkichlari</h5>
+      {% for label, value, icon in development.as_list %}
+      <div class="progress-item">
+        <div class="progress-label">
+          <span><i class="bi {{ icon }} me-1"></i>{{ label }}</span>
+          <span class="text-muted">{{ value }}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width: {{ value }}%;"></div></div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="card-premium p-4">
+      <h5 class="mb-3"><i class="bi bi-chat-square-text me-1"></i> Izohlar tarixi</h5>
+      {% for note in notes %}
+      <div class="note-item">
+        <div class="d-flex justify-content-between">
+          <strong class="small">{{ note.teacher.get_full_name|default:"Siz" }}</strong>
+          <span class="text-muted small">{{ note.date|date:"d.m.Y" }}</span>
+        </div>
+        <p class="mb-0 mt-1">{{ note.text }}</p>
+      </div>
+      {% empty %}
+      <p class="text-muted mb-0">Hozircha izoh yozilmagan.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

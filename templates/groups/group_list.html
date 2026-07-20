@@ -1,0 +1,61 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Guruhlar{% endblock %}
+{% block page_title %}Guruhlar{% endblock %}
+{% block content %}
+<div class="table-toolbar">
+  <form method="get" class="filters-form">
+    <input type="text" name="q" value="{{ query }}" class="form-control form-control-premium" placeholder="Nomi yoki kodi bo'yicha qidirish..." style="min-width:260px;">
+    <select name="status" class="form-select form-control-premium" style="width:auto;">
+      <option value="" {% if not status %}selected{% endif %}>Barcha holat</option>
+      <option value="active" {% if status == "active" %}selected{% endif %}>Faol</option>
+      <option value="inactive" {% if status == "inactive" %}selected{% endif %}>Nofaol</option>
+    </select>
+    <button type="submit" class="btn btn-outline-premium w-auto"><i class="bi bi-search"></i> Qidirish</button>
+    {% if query or status %}<a href="{% url 'groups:group_list' %}" class="btn btn-outline-premium w-auto">Tozalash</a>{% endif %}
+  </form>
+  <a href="{% url 'groups:group_create' %}" class="btn btn-premium w-auto"><i class="bi bi-plus-circle me-1"></i> Yangi guruh</a>
+</div>
+
+<div class="card-premium p-4">
+  <div class="table-responsive">
+    <table class="table table-premium align-middle">
+      <thead><tr><th>Nomi</th><th>Kodi</th><th>Yosh oralig'i</th><th>Tarbiyachi</th><th>Bolalar</th><th>Holati</th><th class="text-end">Amallar</th></tr></thead>
+      <tbody>
+        {% for g in page_obj %}
+        <tr>
+          <td>{{ g.name }}</td>
+          <td>{{ g.code }}</td>
+          <td>{{ g.age_range_display }}</td>
+          <td>{{ g.teacher.get_full_name_with_middle|default:"—" }}</td>
+          <td>{{ g.current_children_count }}/{{ g.max_children }}</td>
+          <td>{% if g.is_active %}<span class="badge-status active">Faol</span>{% else %}<span class="badge-status inactive">Nofaol</span>{% endif %}</td>
+          <td class="text-end">
+            <a href="{% url 'groups:group_detail' g.pk %}" class="action-icon-btn" title="Ko'rish"><i class="bi bi-eye"></i></a>
+            <a href="{% url 'groups:group_update' g.pk %}" class="action-icon-btn" title="Tahrirlash"><i class="bi bi-pencil"></i></a>
+            <button type="button" class="action-icon-btn danger btn-delete-trigger" title="O'chirish"
+                    data-delete-url="{% url 'groups:group_delete' g.pk %}"
+                    data-name="{{ g.name }}">
+              <i class="bi bi-trash3"></i>
+            </button>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-muted text-center py-4">Hozircha guruh yaratilmagan</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}
+  <nav>
+    <ul class="pagination mb-0">
+      {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query }}&status={{ status }}">Oldingi</a></li>{% endif %}
+      {% for num in page_obj.paginator.page_range %}
+      <li class="page-item {% if num == page_obj.number %}active{% endif %}"><a class="page-link" href="?page={{ num }}&q={{ query }}&status={{ status }}">{{ num }}</a></li>
+      {% endfor %}
+      {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query }}&status={{ status }}">Keyingi</a></li>{% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% include "partials/delete_modal.html" %}
+{% endblock %}

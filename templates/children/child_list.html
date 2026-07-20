@@ -1,0 +1,77 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Bolalar{% endblock %}
+{% block page_title %}Bolalar{% endblock %}
+{% block content %}
+<div class="table-toolbar">
+  <form method="get" class="filters-form">
+    <input type="text" name="q" value="{{ query }}" class="form-control form-control-premium" placeholder="Bola yoki ota-ona ismi bo'yicha qidirish..." style="min-width:240px;">
+    <select name="group" class="form-select form-control-premium" style="width:auto;">
+      <option value="">Barcha guruhlar</option>
+      {% for g in groups %}
+      <option value="{{ g.id }}" {% if selected_group == g.id|stringformat:"s" %}selected{% endif %}>{{ g.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="gender" class="form-select form-control-premium" style="width:auto;">
+      <option value="">Barcha jins</option>
+      <option value="male" {% if selected_gender == "male" %}selected{% endif %}>O'g'il bola</option>
+      <option value="female" {% if selected_gender == "female" %}selected{% endif %}>Qiz bola</option>
+    </select>
+    <select name="status" class="form-select form-control-premium" style="width:auto;">
+      <option value="" {% if not status %}selected{% endif %}>Barcha holat</option>
+      <option value="active" {% if status == "active" %}selected{% endif %}>Faol</option>
+      <option value="inactive" {% if status == "inactive" %}selected{% endif %}>Nofaol</option>
+    </select>
+    <button type="submit" class="btn btn-outline-premium w-auto"><i class="bi bi-search"></i> Qidirish</button>
+    {% if query or status or selected_group or selected_gender %}<a href="{% url 'children:child_list' %}" class="btn btn-outline-premium w-auto">Tozalash</a>{% endif %}
+  </form>
+  <a href="{% url 'children:child_create' %}" class="btn btn-premium w-auto"><i class="bi bi-person-plus me-1"></i> Yangi bola</a>
+</div>
+
+<div class="card-premium p-4">
+  <div class="table-responsive">
+    <table class="table table-premium align-middle">
+      <thead><tr><th>F.I.Sh.</th><th>Yoshi</th><th>Jinsi</th><th>Ota-onasi</th><th>Guruhi</th><th>Holati</th><th class="text-end">Amallar</th></tr></thead>
+      <tbody>
+        {% for c in page_obj %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              {% if c.photo %}<img src="{{ c.photo.url }}" class="rounded-circle" style="width:32px;height:32px;object-fit:cover;">{% else %}<div class="avatar-circle" style="width:32px;height:32px;font-size:0.8rem;">{{ c.first_name|slice:":1"|upper }}</div>{% endif %}
+              {{ c.full_name }}
+            </div>
+          </td>
+          <td>{{ c.age }} yosh</td>
+          <td>{{ c.get_gender_display }}</td>
+          <td>{{ c.parent.get_full_name_with_middle }}</td>
+          <td>{{ c.group.name|default:"—" }}</td>
+          <td>{% if c.is_active %}<span class="badge-status active">Faol</span>{% else %}<span class="badge-status inactive">Nofaol</span>{% endif %}</td>
+          <td class="text-end">
+            <a href="{% url 'children:child_detail' c.pk %}" class="action-icon-btn" title="Ko'rish"><i class="bi bi-eye"></i></a>
+            <a href="{% url 'children:child_update' c.pk %}" class="action-icon-btn" title="Tahrirlash"><i class="bi bi-pencil"></i></a>
+            <button type="button" class="action-icon-btn danger btn-delete-trigger" title="O'chirish"
+                    data-delete-url="{% url 'children:child_delete' c.pk %}"
+                    data-name="{{ c.full_name }}">
+              <i class="bi bi-trash3"></i>
+            </button>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-muted text-center py-4">Hozircha bola qo'shilmagan</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}
+  <nav>
+    <ul class="pagination mb-0">
+      {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query }}&status={{ status }}&group={{ selected_group }}&gender={{ selected_gender }}">Oldingi</a></li>{% endif %}
+      {% for num in page_obj.paginator.page_range %}
+      <li class="page-item {% if num == page_obj.number %}active{% endif %}"><a class="page-link" href="?page={{ num }}&q={{ query }}&status={{ status }}&group={{ selected_group }}&gender={{ selected_gender }}">{{ num }}</a></li>
+      {% endfor %}
+      {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query }}&status={{ status }}&group={{ selected_group }}&gender={{ selected_gender }}">Keyingi</a></li>{% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% include "partials/delete_modal.html" %}
+{% endblock %}

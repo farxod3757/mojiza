@@ -1,0 +1,49 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Kunlik mashg'ulotlar{% endblock %}
+{% block page_title %}Kunlik mashg'ulotlar{% endblock %}
+{% block content %}
+
+{% if groups %}
+<form method="get" class="mb-4">
+  <select name="group" class="form-select form-control-premium" style="max-width:300px;" onchange="this.form.submit()">
+    {% for g in groups %}
+    <option value="{{ g.id }}" {% if selected_group.id == g.id %}selected{% endif %}>{{ g.name }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">Yangi mashg'ulot qo'shish</h5>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="group" value="{{ selected_group.id }}">
+        <div class="mb-3"><label class="form-label small fw-semibold">Nomi</label>{{ form.title }}</div>
+        <div class="mb-3"><label class="form-label small fw-semibold">Sana</label>{{ form.date }}</div>
+        <div class="mb-3"><label class="form-label small fw-semibold">Tavsif</label>{{ form.description }}</div>
+        <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-plus-circle me-1"></i> Qo'shish</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">So'nggi mashg'ulotlar</h5>
+      {% for a in activities %}
+      <div class="note-item">
+        <div class="d-flex justify-content-between">
+          <strong class="small">{{ a.title }}</strong>
+          <span class="text-muted small">{{ a.date|date:"d.m.Y" }}</span>
+        </div>
+        <p class="mb-0 mt-1 small">{{ a.description }}</p>
+      </div>
+      {% empty %}
+      <p class="text-muted mb-0">Hozircha mashg'ulot yozilmagan.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="card-premium p-5 text-center"><p class="text-muted mb-0">Sizga hali guruh biriktirilmagan.</p></div>
+{% endif %}
+{% endblock %}

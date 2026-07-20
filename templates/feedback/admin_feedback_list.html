@@ -1,0 +1,38 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Murojaatlar{% endblock %}
+{% block page_title %}Ota-onalar murojaatlari{% endblock %}
+{% block content %}
+<form method="get" class="d-flex gap-2 mb-4 flex-wrap">
+  <select name="kind" class="form-select form-control-premium" style="max-width:200px;" onchange="this.form.submit()">
+    <option value="">Barcha turlar</option>
+    {% for value, label in kind_choices %}
+    <option value="{{ value }}" {% if request.GET.kind == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="status" class="form-select form-control-premium" style="max-width:200px;" onchange="this.form.submit()">
+    <option value="">Barcha holatlar</option>
+    <option value="pending" {% if request.GET.status == "pending" %}selected{% endif %}>Javob kutilmoqda</option>
+    <option value="replied" {% if request.GET.status == "replied" %}selected{% endif %}>Javob berilgan</option>
+  </select>
+</form>
+
+<div class="card-premium p-4">
+  <table class="table table-premium align-middle">
+    <thead><tr><th>Ota-ona</th><th>Turi</th><th>Mavzu</th><th>Holati</th><th>Sana</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.parent.get_full_name|default:item.parent.username }}</td>
+        <td><span class="badge-role parent">{{ item.get_kind_display }}</span></td>
+        <td>{{ item.subject }}</td>
+        <td>{% if item.is_replied %}<span class="badge-status active">Javob berilgan</span>{% else %}<span class="badge-status inactive">Kutilmoqda</span>{% endif %}</td>
+        <td>{{ item.created_at|date:"d.m.Y" }}</td>
+        <td><a href="{% url 'feedback:admin_feedback_reply' item.pk %}" class="action-icon-btn"><i class="bi bi-reply"></i></a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-muted text-center">Hozircha murojaat yo'q.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

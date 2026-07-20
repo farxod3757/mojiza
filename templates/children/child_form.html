@@ -1,0 +1,73 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}{% if is_create %}Yangi bola{% else %}Bolani tahrirlash{% endif %}{% endblock %}
+{% block page_title %}{% if is_create %}Yangi bola qo'shish{% else %}Bola ma'lumotlarini tahrirlash{% endif %}{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:760px;">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger rounded-4 small">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label small fw-semibold">Ism</label>
+        {{ form.first_name }}
+        {% for e in form.first_name.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label small fw-semibold">Familiya</label>
+        {{ form.last_name }}
+        {% for e in form.last_name.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label small fw-semibold">Sharif</label>
+        {{ form.middle_name }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Tug'ilgan sana</label>
+        {{ form.birth_date }}
+        {% for e in form.birth_date.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Jinsi</label>
+        {{ form.gender }}
+        {% for e in form.gender.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">Rasmi</label>
+      {{ form.photo }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">Ota-onasi</label>
+      {{ form.parent }}
+      {% for e in form.parent.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Guruhi</label>
+        {{ form.group }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Tarbiyachisi</label>
+        {{ form.teacher }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Bog'chaga qabul qilingan sana</label>
+        {{ form.enrollment_date }}
+        {% for e in form.enrollment_date.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6 mb-3 d-flex align-items-end">
+        <div class="form-check">
+          {{ form.is_active }}
+          <label class="form-check-label small" for="id_is_active">Faol</label>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-check-circle me-1"></i> Saqlash</button>
+    <a href="{% url 'children:child_list' %}" class="btn btn-outline-premium w-auto px-4">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

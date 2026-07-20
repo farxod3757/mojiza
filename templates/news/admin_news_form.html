@@ -1,0 +1,19 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Yangilik{% endblock %}
+{% block page_title %}{% if item %}Yangilikni tahrirlash{% else %}Yangi yangilik{% endif %}{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:650px;">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="mb-3"><label class="form-label small fw-semibold">Sarlavha</label>{{ form.title }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Matn</label>{{ form.content }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Rasm</label>{{ form.cover_image }}</div>
+    <div class="form-check mb-3">
+      {{ form.is_published }}
+      <label class="form-check-label small" for="id_is_published">Chop etish</label>
+    </div>
+    <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-check-circle me-1"></i> Saqlash</button>
+    <a href="{% url 'news:admin_news_list' %}" class="btn btn-outline-premium w-auto px-4">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

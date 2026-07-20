@@ -1,0 +1,16 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Yangi to'lov hisobi{% endblock %}
+{% block page_title %}Yangi to'lov hisobi{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:550px;">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-3"><label class="form-label small fw-semibold">Bola</label>{{ form.child }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Oy (YYYY-MM)</label>{{ form.month }}</div>
+    <div class="mb-3"><label class="form-label small fw-semibold">Umumiy summa</label>{{ form.total_amount }}</div>
+    {% if form.non_field_errors %}<div class="alert alert-danger rounded-4 small">{{ form.non_field_errors }}</div>{% endif %}
+    <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-check-circle me-1"></i> Yaratish</button>
+    <a href="{% url 'payments:admin_invoice_list' %}" class="btn btn-outline-premium w-auto px-4">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

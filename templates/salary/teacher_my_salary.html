@@ -1,0 +1,29 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Oyligim{% endblock %}
+{% block page_title %}Oyligim{% endblock %}
+{% block content %}
+
+<div class="card-premium p-4">
+  <table class="table table-premium align-middle">
+    <thead><tr><th>Oy</th><th>Asosiy oylik</th><th>Bonus</th><th>Jarima</th><th>Jami</th><th>Holati</th><th>Izoh</th></tr></thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td>{{ r.month }}</td>
+        <td>{{ r.base_amount }}</td>
+        <td class="text-success">+{{ r.bonus }}</td>
+        <td class="text-danger">-{{ r.penalty }}</td>
+        <td class="fw-semibold">{{ r.total_amount }}</td>
+        <td>
+          {% if r.is_paid %}<span class="badge-status active">To'langan{% if r.paid_at %} ({{ r.paid_at|date:"d.m.Y" }}){% endif %}</span>
+          {% else %}<span class="badge-status inactive">To'lanmagan</span>{% endif %}
+        </td>
+        <td class="text-muted small">{{ r.note|default:"—" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-muted text-center">Hozircha oylik ma'lumotlari yo'q.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

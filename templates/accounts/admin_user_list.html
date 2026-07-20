@@ -1,0 +1,36 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Foydalanuvchilar{% endblock %}
+{% block page_title %}Foydalanuvchilar{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <p class="text-muted mb-0">Jami: {{ page_obj.paginator.count }} ta</p>
+  <a href="{% url 'accounts:create_user' %}" class="btn btn-premium btn-sm w-auto"><i class="bi bi-person-plus me-1"></i> Yangi qo'shish</a>
+</div>
+<div class="card-premium p-4">
+  <table class="table align-middle">
+    <thead><tr><th>F.I.Sh.</th><th>Login</th><th>Rol</th><th>Telefon</th><th>Holati</th><th>Yaratilgan</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.get_full_name|default:"—" }}</td>
+        <td>{{ u.username }}</td>
+        <td><span class="badge-role {{ u.role }}">{{ u.get_role_display }}</span></td>
+        <td>{{ u.phone_number|default:"—" }}</td>
+        <td>{% if u.is_active %}<span class="badge bg-success">Faol</span>{% else %}<span class="badge bg-secondary">Nofaol</span>{% endif %}</td>
+        <td>{{ u.created_at|date:"d.m.Y" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-muted text-center">Hozircha foydalanuvchi yo'q</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if is_paginated %}
+  <nav>
+    <ul class="pagination">
+      {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Oldingi</a></li>{% endif %}
+      {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Keyingi</a></li>{% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+# Mojiza — Bog'cha Boshqaruv Tizimi
+Django>=5.1,<5.3
+psycopg2-binary==2.9.*
+python-dotenv==1.*
+whitenoise==6.*
+gunicorn==23.*
+Pillow==11.*
+
+# 4-bosqich: Telegram bot
+aiogram==3.*

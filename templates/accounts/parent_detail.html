@@ -1,0 +1,36 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}{{ parent_obj.get_full_name_with_middle }}{% endblock %}
+{% block page_title %}Ota-ona ma'lumotlari{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">{{ parent_obj.get_full_name_with_middle }}</h5>
+      <div class="detail-row"><div class="detail-label">Login</div><div class="detail-value">{{ parent_obj.username }}</div></div>
+      <div class="detail-row"><div class="detail-label">Telefon</div><div class="detail-value">{{ parent_obj.phone_number|default:"—" }}</div></div>
+      <div class="detail-row"><div class="detail-label">Qo'shimcha telefon</div><div class="detail-value">{{ parent_obj.secondary_phone|default:"—" }}</div></div>
+      <div class="detail-row"><div class="detail-label">Email</div><div class="detail-value">{{ parent_obj.email|default:"—" }}</div></div>
+      <div class="detail-row"><div class="detail-label">Manzil</div><div class="detail-value">{{ parent_obj.address|default:"—" }}</div></div>
+      <div class="detail-row"><div class="detail-label">Holati</div><div class="detail-value">{% if parent_obj.is_active %}<span class="badge-status active">Faol</span>{% else %}<span class="badge-status inactive">Nofaol</span>{% endif %}</div></div>
+      <div class="detail-row"><div class="detail-label">Yaratilgan sana</div><div class="detail-value">{{ parent_obj.created_at|date:"d.m.Y H:i" }}</div></div>
+      <div class="mt-4">
+        <a href="{% url 'accounts:parent_update' parent_obj.pk %}" class="btn btn-premium w-auto px-4"><i class="bi bi-pencil me-1"></i> Tahrirlash</a>
+        <a href="{% url 'accounts:parent_list' %}" class="btn btn-outline-premium w-auto px-4">← Ro'yxatga qaytish</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">Farzandlari ({{ children.count }})</h5>
+      {% for child in children %}
+      <div class="d-flex align-items-center justify-content-between border-bottom py-2">
+        <span>{{ child.full_name }}</span>
+        <a href="{% url 'children:child_detail' child.pk %}" class="small">Ko'rish →</a>
+      </div>
+      {% empty %}
+      <p class="text-muted small">Hozircha farzand biriktirilmagan.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

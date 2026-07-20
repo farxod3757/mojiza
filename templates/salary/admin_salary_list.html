@@ -1,0 +1,61 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Tarbiyachilar oyligi{% endblock %}
+{% block page_title %}Tarbiyachilar oyligi{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <form method="get" class="d-flex gap-2">
+    <select name="month" class="form-select form-control-premium" style="max-width:180px;" onchange="this.form.submit()">
+      {% for m in months %}
+      <option value="{{ m }}" {% if m == selected_month %}selected{% endif %}>{{ m }}</option>
+      {% endfor %}
+    </select>
+  </form>
+  <a href="{% url 'salary:admin_salary_report' %}?month={{ selected_month }}" class="btn btn-outline-premium w-auto">
+    <i class="bi bi-bar-chart me-1"></i> Oylik hisobot
+  </a>
+</div>
+
+<div class="card-premium p-4">
+  <table class="table table-premium align-middle">
+    <thead>
+      <tr>
+        <th>Tarbiyachi</th><th>Asosiy oylik</th><th>Bonus</th><th>Jarima</th>
+        <th>Jami</th><th>Holati</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.teacher.get_full_name_with_middle }}</td>
+        {% if row.record %}
+          <td>{{ row.record.base_amount }}</td>
+          <td>{{ row.record.bonus }}</td>
+          <td>{{ row.record.penalty }}</td>
+          <td class="fw-semibold">{{ row.record.total_amount }}</td>
+          <td>
+            {% if row.record.is_paid %}<span class="badge-status active">To'langan</span>
+            {% else %}<span class="badge-status inactive">To'lanmagan</span>{% endif %}
+          </td>
+          <td class="d-flex gap-1">
+            <a href="{% url 'salary:admin_salary_set' row.teacher.id selected_month %}" class="action-icon-btn" title="Tahrirlash"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{% url 'salary:admin_mark_paid' row.record.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="action-icon-btn" title="To'lov holatini almashtirish">
+                <i class="bi {% if row.record.is_paid %}bi-arrow-counterclockwise{% else %}bi-check2-circle{% endif %}"></i>
+              </button>
+            </form>
+          </td>
+        {% else %}
+          <td colspan="4" class="text-muted">Hali belgilanmagan</td>
+          <td><span class="badge-status inactive">—</span></td>
+          <td><a href="{% url 'salary:admin_salary_set' row.teacher.id selected_month %}" class="btn btn-premium btn-sm w-auto"><i class="bi bi-plus-circle me-1"></i> Belgilash</a></td>
+        {% endif %}
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-muted text-center">Tarbiyachilar topilmadi.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

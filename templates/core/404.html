@@ -1,0 +1,9 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Sahifa topilmadi{% endblock %}
+{% block content %}
+<div class="text-center">
+  <h1 class="display-1 fw-bold" style="color:var(--apricot);">404</h1>
+  <h4 class="mb-3">Bu sahifa mavjud emas</h4>
+  <a href="{% url 'core:index' %}" class="btn btn-premium">Bosh sahifaga qaytish</a>
+</div>
+{% endblock %}

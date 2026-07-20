@@ -1,0 +1,46 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Yangi foydalanuvchi{% endblock %}
+{% block page_title %}Yangi foydalanuvchi qo'shish{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:600px;">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">Rol</label>
+      {{ form.role }}
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Ism</label>
+        {{ form.first_name }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Familiya</label>
+        {{ form.last_name }}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">Login</label>
+      {{ form.username }}
+      {% for error in form.username.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">Telefon raqam</label>
+      {{ form.phone_number }}
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Parol</label>
+        {{ form.password1 }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Parolni tasdiqlang</label>
+        {{ form.password2 }}
+      </div>
+    </div>
+    {% if form.non_field_errors %}<div class="alert alert-danger rounded-4 small">{{ form.non_field_errors }}</div>{% endif %}
+    <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-check-circle me-1"></i> Yaratish</button>
+    <a href="{% url 'accounts:user_list' %}" class="btn btn-outline-premium w-auto px-4">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Javob berish{% endblock %}
+{% block page_title %}Murojaatga javob berish{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:650px;">
+  <span class="badge-role parent mb-2 d-inline-block">{{ fb.get_kind_display }}</span>
+  <h5>{{ fb.subject }}</h5>
+  <p class="text-muted">{{ fb.parent.get_full_name|default:fb.parent.username }} — {{ fb.created_at|date:"d.m.Y H:i" }}</p>
+  <p class="mb-4">{{ fb.message }}</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">Javobingiz</label>
+      {{ form.admin_reply }}
+    </div>
+    <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-send me-1"></i> Javobni yuborish</button>
+    <a href="{% url 'feedback:admin_feedback_list' %}" class="btn btn-outline-premium w-auto px-4">Ortga</a>
+  </form>
+</div>
+{% endblock %}

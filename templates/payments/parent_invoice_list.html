@@ -1,0 +1,28 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}To'lovlarim{% endblock %}
+{% block page_title %}To'lovlarim{% endblock %}
+{% block content %}
+<div class="card-premium p-4">
+  <table class="table table-premium align-middle">
+    <thead><tr><th>Farzand</th><th>Oy</th><th>Jami</th><th>To'langan</th><th>Qolgan</th><th>Holati</th></tr></thead>
+    <tbody>
+      {% for inv in items %}
+      <tr>
+        <td>{{ inv.child.full_name }}</td>
+        <td>{{ inv.month }}</td>
+        <td>{{ inv.total_amount }}</td>
+        <td>{{ inv.paid_amount }}</td>
+        <td>{{ inv.remaining_amount }}</td>
+        <td>
+          {% if inv.status == "full" %}<span class="badge-status active">To'liq to'landi</span>
+          {% elif inv.status == "partial" %}<span class="badge bg-warning text-dark">Qisman to'landi</span>
+          {% else %}<span class="badge-status inactive">To'lanmagan</span>{% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="text-muted text-center">Hozircha to'lov hisobi yo'q.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

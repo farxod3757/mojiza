@@ -1,0 +1,1 @@
+[2026-07-18 14:09:03,362] WARNING django.security.csrf — Forbidden (CSRF token from POST incorrect.): /accounts/login/

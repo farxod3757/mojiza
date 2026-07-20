@@ -1,0 +1,28 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Yangiliklarni boshqarish{% endblock %}
+{% block page_title %}Yangiliklarni boshqarish{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-end mb-3">
+  <a href="{% url 'news:admin_news_create' %}" class="btn btn-premium btn-sm w-auto"><i class="bi bi-plus-circle me-1"></i> Yangi yangilik</a>
+</div>
+<div class="card-premium p-4">
+  <table class="table table-premium align-middle">
+    <thead><tr><th>Sarlavha</th><th>Holati</th><th>Sana</th><th></th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.title }}</td>
+        <td>{% if item.is_published %}<span class="badge-status active">Chop etilgan</span>{% else %}<span class="badge-status inactive">Qoralama</span>{% endif %}</td>
+        <td>{{ item.created_at|date:"d.m.Y" }}</td>
+        <td>
+          <a href="{% url 'news:admin_news_update' item.pk %}" class="action-icon-btn"><i class="bi bi-pencil"></i></a>
+          <a href="{% url 'news:admin_news_delete' item.pk %}" class="action-icon-btn danger"><i class="bi bi-trash"></i></a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="text-muted text-center">Hozircha yangilik yo'q.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

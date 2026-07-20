@@ -1,0 +1,90 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="card-premium p-4 mb-4">
+  <h4 class="mb-1">Xush kelibsiz, {{ request.user.first_name|default:request.user.username }}! 👋</h4>
+  <p class="text-muted mb-0">Farzandingiz haqidagi so'nggi ma'lumotlar shu yerda jamlangan.</p>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--pine); color:var(--sand);"><i class="bi bi-emoji-smile"></i></div>
+      <div class="stat-value">{{ total_children }}</div>
+      <div class="stat-label">Jami farzandlaringiz</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--apricot); color:var(--pine-dark);"><i class="bi bi-bell"></i></div>
+      <div class="stat-value">{{ unread_count }}</div>
+      <div class="stat-label">O'qilmagan bildirishnomalar</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--sky); color:var(--pine-dark);"><i class="bi bi-person-circle"></i></div>
+      <div class="stat-value">{{ request.user.get_role_display }}</div>
+      <div class="stat-label">Profil turi</div>
+    </div>
+  </div>
+</div>
+
+<div class="card-premium p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+      <h6 class="mb-1"><i class="bi bi-trophy me-1"></i> O'yin ballaringiz</h6>
+      <p class="text-muted small mb-0">Jami ball: <strong>{{ game_stats.total_points }}</strong> &middot; O'yinlar: {{ game_stats.games_played }} &middot; Eng yaxshi natija: {{ game_stats.best_score }}</p>
+    </div>
+    <div class="text-center">
+      <div class="fs-3 fw-bold" style="color:var(--pine);">{{ game_stats.discount_percent }}%</div>
+      <div class="text-muted small">Joriy chegirmangiz</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0"><i class="bi bi-emoji-smile me-1"></i> Farzandlaringiz</h5>
+        <a href="{% url 'children:parent_child_list' %}" class="small">Barchasini ko'rish →</a>
+      </div>
+      {% for child in my_children %}
+      <div class="d-flex align-items-center gap-3 mb-3">
+        {% if child.photo %}
+          <img src="{{ child.photo.url }}" class="rounded-circle" style="width:44px;height:44px;object-fit:cover;">
+        {% else %}
+          <div class="avatar-circle" style="width:44px;height:44px;">{{ child.first_name|slice:":1"|upper }}</div>
+        {% endif %}
+        <div class="flex-grow-1">
+          <a href="{% url 'children:parent_child_detail' child.pk %}" class="fw-semibold text-decoration-none">{{ child.full_name }}</a>
+          <p class="text-muted small mb-0">{{ child.group.name|default:"Guruh belgilanmagan" }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-muted mb-0">Sizga hali farzand biriktirilmagan.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0"><i class="bi bi-bell me-1"></i> So'nggi bildirishnomalar (yangiliklar)</h5>
+        <a href="{% url 'notifications:notification_list' %}" class="small">Barchasini ko'rish →</a>
+      </div>
+      {% for n in recent_notifications %}
+      <div class="notification-item {% if not n.is_read %}unread{% endif %} mb-2">
+        <strong class="small">{{ n.title }}</strong>
+        <p class="mb-0 small text-muted">{{ n.message|truncatewords:15 }}</p>
+      </div>
+      {% empty %}
+      <p class="text-muted mb-0">Hozircha bildirishnoma yo'q.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

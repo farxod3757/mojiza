@@ -1,0 +1,13 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}O'chirish{% endblock %}
+{% block page_title %}Yangilikni o'chirish{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:500px;">
+  <p>"<strong>{{ item.title }}</strong>" yangiligini rostdan ham o'chirmoqchimisiz?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-premium w-auto px-4" style="border-color:#A32B2B;color:#A32B2B;"><i class="bi bi-trash me-1"></i> Ha, o'chirish</button>
+    <a href="{% url 'news:admin_news_list' %}" class="btn btn-premium w-auto px-4">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

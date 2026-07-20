@@ -1,0 +1,19 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Yangiliklar{% endblock %}
+{% block page_title %}Yangiliklar{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% for item in items %}
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      {% if item.cover_image %}<img src="{{ item.cover_image.url }}" class="rounded-4 mb-3 w-100" style="height:180px;object-fit:cover;">{% endif %}
+      <h5>{{ item.title }}</h5>
+      <p class="text-muted small mb-2">{{ item.created_at|date:"d.m.Y" }}</p>
+      <p class="mb-0">{{ item.content|linebreaksbr }}</p>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="card-premium p-5 text-center"><p class="text-muted mb-0">Hozircha yangiliklar yo'q.</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

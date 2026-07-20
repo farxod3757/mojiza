@@ -1,0 +1,64 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Profil{% endblock %}
+{% block page_title %}Mening profilim{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">Shaxsiy ma'lumotlar</h5>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold">Ism</label>
+            {{ form.first_name }}
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label small fw-semibold">Familiya</label>
+            {{ form.last_name }}
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Email</label>
+          {{ form.email }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Telefon raqam</label>
+          {{ form.phone_number }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Manzil</label>
+          {{ form.address }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Profil rasmi</label>
+          {{ form.avatar }}
+        </div>
+        <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-check-circle me-1"></i> Saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card-premium p-4">
+      <h5 class="mb-3"><i class="bi bi-shield-lock me-1"></i> Parolni o'zgartirish</h5>
+      <form method="post" action="{% url 'dashboard:change_password' %}" novalidate>
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Joriy parol</label>
+          <input type="password" name="old_password" class="form-control form-control-premium" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Yangi parol</label>
+          <input type="password" name="new_password1" class="form-control form-control-premium" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Yangi parolni tasdiqlang</label>
+          <input type="password" name="new_password2" class="form-control form-control-premium" required>
+        </div>
+        <button type="submit" class="btn btn-outline-premium w-auto px-4"><i class="bi bi-key me-1"></i> Parolni yangilash</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}{{ group_obj.name }}{% endblock %}
+{% block page_title %}Guruh ma'lumotlari{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">{{ group_obj.name }} ({{ group_obj.code }})</h5>
+      <div class="detail-row"><div class="detail-label">Yosh oralig'i</div><div class="detail-value">{{ group_obj.age_range_display }}</div></div>
+      <div class="detail-row"><div class="detail-label">Maks. bolalar soni</div><div class="detail-value">{{ group_obj.max_children }}</div></div>
+      <div class="detail-row"><div class="detail-label">Hozirgi bolalar soni</div><div class="detail-value">{{ group_obj.current_children_count }}</div></div>
+      <div class="detail-row"><div class="detail-label">Tarbiyachi</div><div class="detail-value">{{ group_obj.teacher.get_full_name_with_middle|default:"—" }}</div></div>
+      <div class="detail-row"><div class="detail-label">Tavsif</div><div class="detail-value">{{ group_obj.description|default:"—" }}</div></div>
+      <div class="detail-row"><div class="detail-label">Holati</div><div class="detail-value">{% if group_obj.is_active %}<span class="badge-status active">Faol</span>{% else %}<span class="badge-status inactive">Nofaol</span>{% endif %}</div></div>
+      <div class="mt-4">
+        <a href="{% url 'groups:group_update' group_obj.pk %}" class="btn btn-premium w-auto px-4"><i class="bi bi-pencil me-1"></i> Tahrirlash</a>
+        <a href="{% url 'groups:group_list' %}" class="btn btn-outline-premium w-auto px-4">← Ro'yxatga qaytish</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <h5 class="mb-3">Guruhdagi bolalar ({{ children.count }})</h5>
+      {% for child in children %}
+      <div class="d-flex align-items-center justify-content-between border-bottom py-2">
+        <span>{{ child.full_name }}</span>
+        <a href="{% url 'children:child_detail' child.pk %}" class="small">Ko'rish →</a>
+      </div>
+      {% empty %}
+      <p class="text-muted small">Hozircha bu guruhda bola yo'q.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

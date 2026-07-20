@@ -1,0 +1,90 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Xabarlar{% endblock %}
+{% block page_title %}Xabarlar{% endblock %}
+{% block content %}
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card-premium p-4">
+      <h5 class="mb-3"><i class="bi bi-chat-dots me-2"></i>Suhbatlar</h5>
+      {% if rows %}
+        <div class="chat-thread-list">
+          {% for row in rows %}
+          <a href="{% url 'chat:thread' row.conversation.pk %}" class="chat-thread-row">
+            <div class="chat-avatar">{{ row.other|slice:":1"|upper }}</div>
+            <div class="chat-thread-info">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">{{ row.other }}</span>
+                {% if row.last_message %}
+                <span class="chat-thread-time">{{ row.last_message.created_at|date:"d.m H:i" }}</span>
+                {% endif %}
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="text-muted chat-thread-preview">
+                  {% if row.last_message %}
+                    {% if row.last_message.sender == request.user %}Siz: {% endif %}
+                    {% if row.last_message.text %}{{ row.last_message.text|truncatechars:50 }}{% else %}📎 Fayl{% endif %}
+                  {% else %}
+                    Hali xabar yo'q — suhbatni boshlang
+                  {% endif %}
+                </span>
+                {% if row.unread %}<span class="notif-badge">{{ row.unread }}</span>{% endif %}
+              </div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">Hozircha suhbatlar yo'q.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    {% if request.user.role == "parent" and available_teachers %}
+    <div class="card-premium p-4 mb-4">
+      <h6 class="mb-3">Yangi suhbat boshlash</h6>
+      {% for teacher in available_teachers %}
+      <a href="{% url 'chat:open_with_teacher' teacher.id %}" class="btn btn-outline-premium w-100 mb-2 text-start">
+        <i class="bi bi-mortarboard me-2"></i>{{ teacher.get_full_name_with_middle }}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if request.user.role == "teacher" %}
+    <div class="card-premium p-4 mb-4">
+      <h6 class="mb-3">Administratsiya</h6>
+      {% if not has_admin_thread %}
+      <a href="{% url 'chat:open_admin_thread' %}" class="btn btn-outline-premium w-100 mb-2 text-start">
+        <i class="bi bi-shield-check me-2"></i>Administratorga yozish
+      </a>
+      {% else %}
+      <p class="text-muted small mb-0">Administratsiya bilan suhbatingiz mavjud, yuqoridagi ro'yxatdan oching.</p>
+      {% endif %}
+    </div>
+    {% if available_parents %}
+    <div class="card-premium p-4">
+      <h6 class="mb-3">Ota-onalar bilan yangi suhbat</h6>
+      {% for parent in available_parents %}
+      <a href="{% url 'chat:open_with_parent' parent.id %}" class="btn btn-outline-premium w-100 mb-2 text-start">
+        <i class="bi bi-person me-2"></i>{{ parent.get_full_name_with_middle }}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if request.user.role == "admin" and teachers_without_thread %}
+    <div class="card-premium p-4">
+      <h6 class="mb-3">Tarbiyachi bilan suhbat boshlash</h6>
+      {% for teacher in teachers_without_thread %}
+      <a href="{% url 'chat:admin_open_with_teacher' teacher.id %}" class="btn btn-outline-premium w-100 mb-2 text-start">
+        <i class="bi bi-mortarboard me-2"></i>{{ teacher.get_full_name_with_middle }}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

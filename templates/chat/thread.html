@@ -1,0 +1,65 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}{{ other }} — Xabarlar{% endblock %}
+{% block page_title %}
+  <a href="{% url 'chat:inbox' %}" class="text-decoration-none me-2" style="color:var(--ink);"><i class="bi bi-arrow-left"></i></a>
+  {{ other }}
+{% endblock %}
+{% block content %}
+
+<div class="card-premium chat-window p-0">
+  <div class="chat-messages" id="chat-messages">
+    {% include "chat/_messages.html" %}
+  </div>
+
+  <form method="post" enctype="multipart/form-data" class="chat-send-form" id="chat-send-form">
+    {% csrf_token %}
+    <label for="chat-file-input" class="chat-attach-btn" title="Fayl biriktirish">
+      <i class="bi bi-paperclip"></i>
+    </label>
+    {{ form.attachment }}
+    <span id="chat-file-name" class="chat-file-name"></span>
+    {{ form.text }}
+    <button type="submit" class="chat-send-btn" title="Yuborish"><i class="bi bi-send-fill"></i></button>
+  </form>
+  {% if form.errors %}
+    <div class="alert alert-danger m-3 rounded-4 py-2">Xabar matni yoki fayl kiriting.</div>
+  {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  const box = document.getElementById("chat-messages");
+  box.scrollTop = box.scrollHeight;
+
+  const fileInput = document.getElementById("chat-file-input");
+  const fileName = document.getElementById("chat-file-name");
+  if (fileInput) {
+    fileInput.addEventListener("change", function () {
+      fileName.textContent = fileInput.files.length ? fileInput.files[0].name : "";
+    });
+  }
+
+  let lastId = {{ last_id|default:0 }};
+  const pollUrl = "{% url 'chat:poll' conversation.pk %}";
+
+  function poll() {
+    fetch(pollUrl + "?after=" + lastId, { headers: { "X-Requested-With": "XMLHttpRequest" } })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return;
+        if (data.count > 0) {
+          box.insertAdjacentHTML("beforeend", data.html);
+          lastId = data.last_id;
+          box.scrollTop = box.scrollHeight;
+        }
+      })
+      .catch(() => {});
+  }
+
+  setInterval(poll, 4000);
+})();
+</script>
+{% endblock %}

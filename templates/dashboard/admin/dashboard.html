@@ -1,0 +1,87 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Boshqaruv paneli{% endblock %}
+{% block page_title %}Boshqaruv paneli{% endblock %}
+{% block content %}
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--pine); color:var(--sand);"><i class="bi bi-emoji-smile-fill"></i></div>
+      <div class="stat-value">{{ total_children }}</div>
+      <div class="stat-label">Jami bolalar</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--apricot); color:var(--pine-dark);"><i class="bi bi-people-fill"></i></div>
+      <div class="stat-value">{{ total_parents }}</div>
+      <div class="stat-label">Jami ota-onalar</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--sky); color:var(--pine-dark);"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="stat-value">{{ total_teachers }}</div>
+      <div class="stat-label">Jami tarbiyachilar</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#4CAF50; color:white;"><i class="bi bi-diagram-3-fill"></i></div>
+      <div class="stat-value">{{ total_groups }}</div>
+      <div class="stat-label">Jami guruhlar</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">So'nggi qo'shilgan bolalar</h5>
+        <a href="{% url 'children:child_create' %}" class="btn btn-premium btn-sm w-auto"><i class="bi bi-person-plus me-1"></i> Qo'shish</a>
+      </div>
+      <table class="table table-premium align-middle">
+        <thead><tr><th>F.I.Sh.</th><th>Guruhi</th><th>Holati</th></tr></thead>
+        <tbody>
+          {% for c in recent_children %}
+          <tr>
+            <td><a href="{% url 'children:child_detail' c.pk %}">{{ c.full_name }}</a></td>
+            <td>{{ c.group.name|default:"—" }}</td>
+            <td>{% if c.is_active %}<span class="badge-status active">Faol</span>{% else %}<span class="badge-status inactive">Nofaol</span>{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3" class="text-muted text-center">Hozircha bola yo'q</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <a href="{% url 'children:child_list' %}" class="small">Barcha bolalarni ko'rish →</a>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card-premium p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">So'nggi qo'shilgan foydalanuvchilar</h5>
+      </div>
+      <table class="table table-premium align-middle">
+        <thead><tr><th>F.I.Sh.</th><th>Rol</th><th>Holati</th></tr></thead>
+        <tbody>
+          {% for u in recent_users %}
+          <tr>
+            <td>{{ u.get_full_name|default:"—" }}</td>
+            <td><span class="badge-role {{ u.role }}">{{ u.get_role_display }}</span></td>
+            <td>{% if u.is_active %}<span class="badge-status active">Faol</span>{% else %}<span class="badge-status inactive">Nofaol</span>{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3" class="text-muted text-center">Hozircha foydalanuvchi yo'q</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="d-flex gap-3">
+        <a href="{% url 'accounts:parent_list' %}" class="small">Ota-onalar →</a>
+        <a href="{% url 'accounts:teacher_list' %}" class="small">Tarbiyachilar →</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

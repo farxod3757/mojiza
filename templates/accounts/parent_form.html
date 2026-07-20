@@ -1,0 +1,71 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}{% if is_create %}Yangi ota-ona{% else %}Ota-onani tahrirlash{% endif %}{% endblock %}
+{% block page_title %}{% if is_create %}Yangi ota-ona qo'shish{% else %}Ota-onani tahrirlash{% endif %}{% endblock %}
+{% block content %}
+<div class="card-premium p-4" style="max-width:720px;">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger rounded-4 small">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label small fw-semibold">Ism</label>
+        {{ form.first_name }}
+        {% for e in form.first_name.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label small fw-semibold">Familiya</label>
+        {{ form.last_name }}
+        {% for e in form.last_name.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label small fw-semibold">Sharif</label>
+        {{ form.middle_name }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Login</label>
+        {{ form.username }}
+        {% for e in form.username.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Email (ixtiyoriy)</label>
+        {{ form.email }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Telefon raqami</label>
+        {{ form.phone_number }}
+        {% for e in form.phone_number.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Qo'shimcha telefon</label>
+        {{ form.secondary_phone }}
+        {% for e in form.secondary_phone.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">Manzil</label>
+      {{ form.address }}
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Parol {% if not is_create %}<span class="text-muted fw-normal">(o'zgartirish uchun)</span>{% endif %}</label>
+        {{ form.password1 }}
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label small fw-semibold">Parolni tasdiqlang</label>
+        {{ form.password2 }}
+        {% for e in form.password2.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="form-check mb-4">
+      {{ form.is_active }}
+      <label class="form-check-label small" for="id_is_active">Faol</label>
+    </div>
+    <button type="submit" class="btn btn-premium w-auto px-4"><i class="bi bi-check-circle me-1"></i> Saqlash</button>
+    <a href="{% url 'accounts:parent_list' %}" class="btn btn-outline-premium w-auto px-4">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% block title %}Farzandlarim{% endblock %}
+{% block page_title %}Farzandlarim{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% for child in children %}
+  <div class="col-md-4">
+    <div class="child-card">
+      {% if child.photo %}
+        <img src="{{ child.photo.url }}" class="child-photo" alt="{{ child.full_name }}">
+      {% else %}
+        <div class="child-photo-placeholder"><i class="bi bi-emoji-smile"></i></div>
+      {% endif %}
+      <div class="p-3">
+        <h5 class="mb-1">{{ child.full_name }}</h5>
+        <p class="text-muted small mb-1"><i class="bi bi-diagram-3 me-1"></i> {{ child.group.name|default:"Guruh belgilanmagan" }}</p>
+        <p class="text-muted small mb-3"><i class="bi bi-mortarboard me-1"></i> {{ child.teacher.get_full_name|default:"Tarbiyachi belgilanmagan" }}</p>
+        <a href="{% url 'children:parent_child_detail' child.pk %}" class="btn btn-premium btn-sm w-100">Batafsil</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="card-premium p-5 text-center">
+      <p class="text-muted mb-0">Sizga hali farzand biriktirilmagan. Administrator bilan bog'laning.</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
